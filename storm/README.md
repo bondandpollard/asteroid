@@ -4,9 +4,13 @@ Original BBC BASIC game by Ian Bond for the Acorn Electron. Enhanced edition, De
 
 Dedicated to **Alan and Pamela Bond**, who gave Ian an Acorn Electron for Christmas in 1983 and inspired a lifelong interest in computing.
 
-## Play
+## Play Online
 
-Open `storm/index.html` in a modern desktop browser, or open the `storm/` path of the repository's GitHub Pages site when enabled. No installation, server, build tools or external assets are required. The faithful restoration in `web/` and original BASIC source in `BASIC/` remain unchanged.
+**[Play Asteroid Storm — Enhanced Edition](https://bondandpollard.github.io/asteroid/storm/)**
+
+The game runs directly in a modern desktop browser via GitHub Pages. Alternatively, clone/download the repository and open `storm/index.html` locally. No installation, server, build tools or external assets are required.
+
+The faithful restoration in `web/` and original BASIC source in `BASIC/` remain unchanged. [Play the original restoration](https://bondandpollard.github.io/asteroid/web/) or return to the [main repository README](../README.md).
 
 Select **Launch fighter**. The launch takes approximately 1.6 seconds. Defend the mother ship for as long as possible.
 

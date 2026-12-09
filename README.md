@@ -3,6 +3,15 @@
 Originally written in BBC BASIC by Ian Bond for the Acorn Electron in 1985.
 Recovered from cassette and restored and extended using AI-assisted software development in December 2026.
 
+## Play Online
+
+Both games run directly in your web browser via GitHub Pages. No installation or emulator is required.
+
+- **[Play Asteroid — Original Restoration](https://bondandpollard.github.io/asteroid/web/)** — faithful recreation of the 1985 BBC BASIC game.
+- **[Play Asteroid Storm — Enhanced Edition](https://bondandpollard.github.io/asteroid/storm/)** — improved graphics, two-dimensional movement and mother ship defence.
+
+Both games are designed for desktop keyboard controls.
+
 ## Dedication
 
 Dedicated to **Alan and Pamela Bond**, who gave me an Acorn Electron for Christmas in 1983 and inspired a lifelong interest in computing.
@@ -17,7 +26,7 @@ Dedicated to **Alan and Pamela Bond**, who gave me an Acorn Electron for Christm
 
 ## Running the games
 
-Open `web/index.html` or `storm/index.html` in a modern desktop browser. No installation, build process, web server or external libraries are required.
+Use the Play Online links above, or clone/download the repository and open `web/index.html` or `storm/index.html` in a modern desktop browser. No installation, build process, web server or external libraries are required.
 
 ### Faithful restoration
 
