@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asteroid Storm</title>
+  <link rel="stylesheet" href="asteroid.css">
+  <script src="asteroid.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Asteroid Storm</h1>
+      <p>Original BBC BASIC game by Ian Bond</p>
+    </header>
+    <canvas id="screen" width="320" height="256" tabindex="0" aria-label="Asteroid Storm game screen"></canvas>
+    <div class="toolbar">
+      <button id="start" type="button">Start game</button>
+      <button id="stop" type="button" disabled>Stop</button>
+      <label><input id="sound" type="checkbox" checked> Sound</label>
+    </div>
+    <p id="status" role="status">Ready to launch.</p>
+    <p class="controls"><kbd>A</kbd> / <kbd>↑</kbd> Up &nbsp; <kbd>Z</kbd> / <kbd>↓</kbd> Down &nbsp; <kbd>Return</kbd> / <kbd>Space</kbd> Fire</p>
+    <footer>Dedicated to Alan and Pamela Bond, who gave Ian his Acorn Electron for Christmas in 1983.</footer>
+  </main>
+</body>
+</html>
