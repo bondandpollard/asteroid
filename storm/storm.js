@@ -5,6 +5,7 @@
     const $ = id => document.getElementById(id);
     const canvas = $('screen'), ctx = canvas.getContext('2d');
     const game = E.createGame(), keys = new Set();
+    const touch = window.bindTouchControls($('gameStage'));
     let paused = false, muted = false, audio = null, noise = null, launchSound = null;
     let particles = [], flashes = [], accumulator = 0, last = 0;
     // Decorative randomness is independent of the gameplay random source.
@@ -120,26 +121,30 @@
         $('shieldText').textContent=game.shields+' / 3';[...$('shieldMeter').children].forEach((el,i)=>el.className=i<game.shields?'full':'');
     }
     function overlay(label,title,text,button){$('overlayLabel').textContent=label;$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').hidden=false;}
-    function begin(){initAudio();cancelLaunch();E.start(game);particles=[];flashes=[];keys.clear();paused=false;accumulator=0;$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('stop').disabled=false;canvas.focus();sound('launch');hud();}
-    function togglePause(){if(game.phase!=='playing'&&game.phase!=='launch')return;paused=!paused;keys.clear();accumulator=0;$('pause').textContent=paused?'Resume':'Pause';if(paused){cancelLaunch();overlay('MISSION PAUSED','Paused','Press P or select Resume to continue.','Resume');}else{$('overlay').hidden=true;canvas.focus();}}
-    function stop(){cancelLaunch();Object.assign(game,E.createGame());paused=false;keys.clear();particles=[];flashes=[];accumulator=0;$('pause').disabled=true;$('pause').textContent='Pause';$('stop').disabled=true;overlay('MISSION 01','Defend the mother ship','Intercept the incoming asteroid storm before it destroys your ship. Keep your fighter alive.','Launch fighter');hud();}
+    function begin(){initAudio();cancelLaunch();E.start(game);particles=[];flashes=[];keys.clear();touch.clear();touch.setEnabled(true);paused=false;accumulator=0;$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('stop').disabled=false;canvas.focus({preventScroll:true});sound('launch');hud();}
+    function togglePause(){if(game.phase!=='playing'&&game.phase!=='launch')return;paused=!paused;keys.clear();touch.setEnabled(!paused);accumulator=0;$('pause').textContent=paused?'Resume':'Pause';if(paused){cancelLaunch();overlay('MISSION PAUSED','Paused','Press P or select Resume to continue.','Resume');}else{$('overlay').hidden=true;canvas.focus({preventScroll:true});}}
+    function stop(){cancelLaunch();Object.assign(game,E.createGame());paused=false;keys.clear();touch.setEnabled(false);particles=[];flashes=[];accumulator=0;$('pause').disabled=true;$('pause').textContent='Pause';$('stop').disabled=true;overlay('MISSION 01','Defend the mother ship','Intercept the incoming asteroid storm before it destroys your ship. Keep your fighter alive.','Launch fighter');hud();}
     $('start').addEventListener('click',()=>paused?togglePause():begin());$('pause').addEventListener('click',togglePause);$('stop').addEventListener('click',stop);
     $('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted);if(muted){cancelLaunch();if(audio)audio.suspend().catch(()=>{});}else initAudio();});
     const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','KeyP','Escape']);
     window.addEventListener('keydown',e=>{if(!controls.has(e.code)||game.phase==='ready'||game.phase==='over')return;if(e.target instanceof HTMLButtonElement&&e.code==='Space')return;e.preventDefault();if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat)togglePause();return;}if(!paused)keys.add(e.code);});
     window.addEventListener('keyup',e=>keys.delete(e.code));
-    window.addEventListener('blur',()=>{keys.clear();if(!paused&&(game.phase==='playing'||game.phase==='launch'))togglePause();});
+    window.addEventListener('blur',()=>{keys.clear();touch.clear();if(!paused&&(game.phase==='playing'||game.phase==='launch'))togglePause();});
+    document.addEventListener('visibilitychange',()=>{
+        keys.clear();touch.clear();
+        if(document.hidden&&!paused&&(game.phase==='playing'||game.phase==='launch'))togglePause();
+    });
     const has=(a,b)=>keys.has(a)||keys.has(b);
     function frame(now){
         const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
         if(!paused){
             if(game.phase==='playing'||game.phase==='launch'){
                 accumulator+=dt;
-                const input={up:has('ArrowUp','KeyW'),down:has('ArrowDown','KeyS'),left:has('ArrowLeft','KeyA'),right:has('ArrowRight','KeyD'),fire:keys.has('Space')};
+                const input={up:has('ArrowUp','KeyW')||touch.has('up'),down:has('ArrowDown','KeyS')||touch.has('down'),left:has('ArrowLeft','KeyA')||touch.has('left'),right:has('ArrowRight','KeyD')||touch.has('right'),fire:keys.has('Space')||touch.has('fire')};
                 while(accumulator>=E.STEP&&(game.phase==='playing'||game.phase==='launch')){
                     E.tick(game,input);accumulator-=E.STEP;
                     for(const event of game.events){sound(event.type);if(['destroy','fighterHit','hullHit'].includes(event.type))burst(event);}
-                    if(game.phase==='over'){$('pause').disabled=true;$('stop').disabled=true;keys.clear();overlay('GAME OVER',game.reason,'Final score: '+game.score+' · Level '+game.level,'Play again');}
+                    if(game.phase==='over'){$('pause').disabled=true;$('stop').disabled=true;keys.clear();touch.setEnabled(false);overlay('GAME OVER',game.reason,'Final score: '+game.score+' · Level '+game.level,'Play again');}
                 }
                 hud();
             }

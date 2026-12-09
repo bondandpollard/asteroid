@@ -12,3 +12,28 @@ button:disabled { opacity: .4; cursor: default; }
 .controls { font-size: .95rem; line-height: 2; }
 kbd { font: inherit; border: 1px solid #777; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
 footer { border-top: 1px solid #444; margin-top: 18px; padding-top: 14px; color: #bcbcbc; font-size: .9rem; }
+
+/* Touch controls: only visible for touch-capable or narrow screens. */
+.touch-direction, .touch-fire, .touch-help { display: none; }
+@media (any-pointer: coarse), (max-width: 700px) {
+    .game-stage { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "screen screen" "direction fire"; align-items: center; gap: 8px; }
+    .game-display { grid-area: screen; min-width: 0; }
+    .touch-direction { grid-area: direction; display: grid; justify-self: start; gap: 4px; padding: 4px; }
+    .touch-vertical { grid-template-columns: 1fr; }
+    .touch-dpad { grid-template-columns: repeat(3, 44px); }
+    .dpad-centre { text-align: center; align-self: center; }
+    .touch-fire { grid-area: fire; display: flex; justify-self: end; padding: 4px; }
+    .touch-key { width: 44px; height: 44px; padding: 0; font: bold 22px system-ui, sans-serif; line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .touch-vertical .touch-key { width: 64px; }
+    .touch-key.fire-key { width: 76px; height: 76px; font-size: 15px; background: #762b35; border-color: #e68d9b; border-radius: 50%; }
+    .touch-key.held:not(:disabled) { background: #d5d9ff; color: #111; }
+    .touch-help { display: block; font-size: 12px; text-align: center; margin: 4px 8px 8px; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (any-pointer: coarse), (orientation: landscape) and (max-height: 600px) and (max-width: 700px) {
+    .game-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "direction screen fire"; gap: 6px; }
+    .game-display { width: min(100%, calc((100dvh - 120px) * 1.25)); justify-self: center; }
+    .touch-help { display: none; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (any-pointer: coarse), (orientation: landscape) and (max-height: 600px) and (max-width: 700px) { main { padding: 6px 8px; } header p { margin: 2px 0 4px; font-size: 12px; } h1 { font-size: 18px; } .toolbar { margin: 4px 0; } #status { margin: 2px 0; font-size: 12px; } }
+
+@media (any-pointer: coarse) { .controls { display: none; } }

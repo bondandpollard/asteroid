@@ -215,11 +215,13 @@ function initialise() {
     const audio = createSound(sound);
     const game = createGame();
     const held = new Set();
+    const touch = window.bindTouchControls(document.getElementById("gameStage"));
     const gameKeys = new Set(["KeyA", "KeyZ", "ArrowUp", "ArrowDown", "Enter", "Space"]);
     let previous = 0, elapsed = 0;
 
     function updateControls() {
         const active = !["ready", "gameover"].includes(game.phase);
+        touch.setEnabled(active);
         start.disabled = active;
         stop.disabled = !active;
         start.textContent = game.phase === "gameover" ? "Play again" : "Start game";
@@ -228,16 +230,18 @@ function initialise() {
     }
     function begin() {
         held.clear();
+        touch.clear();
         audio.unlock();
         startGame(game);
         elapsed = 0;
-        screen.focus();
+        screen.focus({ preventScroll: true });
         updateControls();
         drawGame(ctx, game);
     }
     function finish() {
         audio.stop();
         held.clear();
+        touch.clear();
         Object.assign(game, createGame());
         updateControls();
         drawGame(ctx, game);
@@ -255,8 +259,8 @@ function initialise() {
     });
     window.addEventListener("keyup", event => held.delete(event.code));
     screen.addEventListener("blur", () => held.clear());
-    window.addEventListener("blur", () => held.clear());
-    document.addEventListener("visibilitychange", () => { held.clear(); elapsed = 0; previous = 0; });
+    window.addEventListener("blur", () => { held.clear(); touch.clear(); });
+    document.addEventListener("visibilitychange", () => { held.clear(); touch.clear(); elapsed = 0; previous = 0; });
 
     function frame(now) {
         if (previous && !document.hidden) elapsed += Math.min(now - previous, 250);
@@ -264,9 +268,9 @@ function initialise() {
         while (elapsed >= TICK_MS) {
             elapsed -= TICK_MS;
             stepGame(game, {
-                up: held.has("KeyA") || held.has("ArrowUp"),
-                down: held.has("KeyZ") || held.has("ArrowDown"),
-                fire: held.has("Enter") || held.has("Space")
+                up: held.has("KeyA") || held.has("ArrowUp") || touch.has("up"),
+                down: held.has("KeyZ") || held.has("ArrowDown") || touch.has("down"),
+                fire: held.has("Enter") || held.has("Space") || touch.has("fire")
             });
             if (game.event) audio.play(game.event);
         }

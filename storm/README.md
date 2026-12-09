@@ -8,9 +8,9 @@ Dedicated to **Alan and Pamela Bond**, who gave Ian an Acorn Electron for Christ
 
 **[Play Asteroid Storm — Enhanced Edition](https://bondandpollard.github.io/asteroid/storm/)**
 
-The game runs directly in a modern desktop browser via GitHub Pages. Alternatively, clone/download the repository and open `storm/index.html` locally. No installation, server, build tools or external assets are required.
+The game runs directly in a modern browser via GitHub Pages. Alternatively, clone/download the repository and open `storm/index.html` locally. No installation, server, build tools or external assets are required.
 
-The faithful restoration in `web/` and original BASIC source in `BASIC/` remain unchanged. [Play the original restoration](https://bondandpollard.github.io/asteroid/web/) or return to the [main repository README](../README.md).
+The faithful restoration in `web/` and original BASIC source in `BASIC/` are preserved. [Play the original restoration](https://bondandpollard.github.io/asteroid/web/) or return to the [main repository README](../README.md).
 
 Select **Launch fighter**. The launch takes approximately 1.6 seconds. Defend the mother ship for as long as possible.
 
@@ -20,7 +20,7 @@ Select **Launch fighter**. The launch takes approximately 1.6 seconds. Defend th
 | Space (hold) | Fire forward repeatedly |
 | P or Escape | Pause / resume |
 
-The toolbar also provides pause, sound and end-game controls. Switching away from the browser window pauses the game automatically. Keyboard controls are intended for desktop browsers.
+The toolbar also provides pause, sound and end-game controls. Switching away from the browser window pauses the game automatically. Keyboard controls remain available on desktop browsers. On phones and tablets, hold a direction on the eight-direction pad (including diagonals) and hold **FIRE** with the other thumb. Release to stop moving or firing. Use the toolbar to pause, resume, mute or end the game. Both portrait and landscape layouts are provided.
 
 ## Game rules
 
@@ -37,7 +37,8 @@ The rules, timings, speeds, visual design and sound levels are the settings reta
 ## Implementation
 
 - `storm-engine.js`: pure game logic, fixed 120 Hz simulation, no DOM dependencies.
-- `storm.js`: Canvas vector graphics, Web Audio synthesised effects, keyboard controls, pause/restart and HUD.
+- `storm.js`: Canvas vector graphics, Web Audio synthesised effects, keyboard and touch controls, pause/restart and HUD.
+- `../js/touch-controls.js`: shared multi-touch input.
 - `storm.css`: responsive dark arcade styling.
 - `index.html`: browser interface.
 - `../test/test_storm.js`: automated regression tests using Node.js.
@@ -52,10 +53,10 @@ From the repository root:
 node --test test/test_storm.js
 ```
 
-To run both versions' game-engine regression tests:
+To run both game-engine suites and shared touch-input tests:
 
 ```sh
-node --test test/test_asteroid.js test/test_storm.js
+node --test test/test_asteroid.js test/test_storm.js test/test_touch_controls.js
 ```
 
-All 19 enhanced game-engine tests passed in development and on the author’s Windows PC on 9 December 2026. The author play-tested and accepted the enhanced game on the same day. The automated tests cover game logic, not browser rendering or audio. Browser acceptance was assessed manually. The enhanced edition is functionally complete.
+All 19 enhanced game-engine tests passed in development and on the author’s Windows PC on 9 December 2026. The author play-tested and accepted the enhanced game on the same day. The automated tests cover game logic, not browser rendering or audio. Browser acceptance was assessed manually. All 19 game tests and six shared touch-input tests also pass after the mobile update. Chromium mobile emulation checked simultaneous movement/fire button activation and release and portrait/landscape layout. Physical phone/tablet acceptance testing is pending.

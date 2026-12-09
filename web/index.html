@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asteroid Storm</title>
   <link rel="stylesheet" href="asteroid.css">
+  <script src="../js/touch-controls.js" defer></script>
   <script src="asteroid.js" defer></script>
 </head>
 <body>
@@ -13,13 +14,18 @@
       <h1>Asteroid Storm</h1>
       <p>Original BBC BASIC game by Ian Bond</p>
     </header>
-    <canvas id="screen" width="320" height="256" tabindex="0" aria-label="Asteroid Storm game screen"></canvas>
+    <div id="gameStage" class="game-stage">
+      <div class="touch-direction touch-vertical" role="group" aria-label="Touch movement"><button type="button" class="touch-key " data-input="up" aria-label="Move up" disabled>↑</button><button type="button" class="touch-key " data-input="down" aria-label="Move down" disabled>↓</button></div>
+      <div class="game-display"><canvas id="screen" width="320" height="256" tabindex="0" aria-label="Asteroid Storm game screen"></canvas></div>
+      <div class="touch-fire"><button type="button" class="touch-key fire-key" data-input="fire" aria-label="Fire laser" disabled>FIRE</button></div>
+    </div>
     <div class="toolbar">
       <button id="start" type="button">Start game</button>
       <button id="stop" type="button" disabled>Stop</button>
       <label><input id="sound" type="checkbox" checked> Sound</label>
     </div>
     <p id="status" role="status">Ready to launch.</p>
+    <p class="touch-help">Hold a direction to move and FIRE to shoot. Both can be held together.</p>
     <p class="controls"><kbd>A</kbd> / <kbd>↑</kbd> Up &nbsp; <kbd>Z</kbd> / <kbd>↓</kbd> Down &nbsp; <kbd>Return</kbd> / <kbd>Space</kbd> Fire</p>
     <footer>Dedicated to Alan and Pamela Bond, who gave Ian his Acorn Electron for Christmas in 1983.</footer>
   </main>

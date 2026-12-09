@@ -6,6 +6,7 @@
 <title>Asteroid Storm — Enhanced Edition</title>
 <link rel="stylesheet" href="storm.css">
 <script defer src="storm-engine.js"></script>
+<script defer src="../js/touch-controls.js"></script>
 <script defer src="storm.js"></script>
 </head>
 <body>
@@ -17,12 +18,17 @@
             <h1><span class="wing" aria-hidden="true"></span>ASTEROID<br>STORM<span class="wing right" aria-hidden="true"></span></h1>
             <div class="status"><small>MOTHER SHIP <span id="hullText">100%</span></small><div class="meter" id="hullMeter" role="meter" aria-label="Mother ship integrity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><small>FIGHTER <span id="shieldText">3 / 3</span></small><div class="shields" id="shieldMeter" aria-hidden="true"></div></div>
         </header>
-        <div class="playfield">
+        <div id="gameStage" class="game-stage">
+        <div class="touch-direction touch-dpad" role="group" aria-label="Touch movement"><button type="button" class="touch-key " data-input="up left" aria-label="Move up and left" disabled>↖</button><button type="button" class="touch-key " data-input="up" aria-label="Move up" disabled>↑</button><button type="button" class="touch-key " data-input="up right" aria-label="Move up and right" disabled>↗</button><button type="button" class="touch-key " data-input="left" aria-label="Move left" disabled>←</button><span aria-hidden="true" class="dpad-centre">·</span><button type="button" class="touch-key " data-input="right" aria-label="Move right" disabled>→</button><button type="button" class="touch-key " data-input="down left" aria-label="Move down and left" disabled>↙</button><button type="button" class="touch-key " data-input="down" aria-label="Move down" disabled>↓</button><button type="button" class="touch-key " data-input="down right" aria-label="Move down and right" disabled>↘</button></div>
+        <div class="playfield game-display">
             <canvas id="screen" width="960" height="720" tabindex="0" aria-label="Game playfield. Move with arrow keys or WASD and fire with Space."></canvas>
             <div id="overlay" class="overlay">
                 <div class="panel"><div class="eyebrow" id="overlayLabel">MISSION 01</div><h2 id="overlayTitle">Defend the mother ship</h2><p id="overlayText">Intercept the incoming asteroid storm before it destroys your ship. Keep your fighter alive.</p><button id="start" class="primary">Launch fighter</button></div>
             </div>
         </div>
+        <div class="touch-fire"><button type="button" class="touch-key fire-key" data-input="fire" aria-label="Fire laser" disabled>FIRE</button></div>
+        </div>
+        <p class="touch-help">Hold a direction (including diagonals) and FIRE to move and shoot together.</p>
         <div class="toolbar"><div class="controls"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / WASD &nbsp; Move <span class="sep">·</span> <kbd>Space</kbd> Fire</div><div class="actions"><button id="pause" disabled>Pause</button><button id="mute" aria-pressed="false">Sound on</button><button id="stop" disabled>End game</button></div></div>
     </section>
     <footer><p>Dedicated to <strong>Alan and Pamela Bond</strong> — who gave me an Acorn Electron for Christmas in 1983.</p><p>Original concept and BBC BASIC game by Ian Bond. Enhanced JavaScript edition, December 2026. <a href="../web/index.html">Play the original restoration</a>.</p></footer>
