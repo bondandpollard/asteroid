@@ -41,7 +41,7 @@ The rules, timings, speeds, visual design and sound levels are the settings reta
 - `../shared/js/touch-controls.js`: shared multi-touch input.
 - `css/storm.css`: responsive dark arcade styling.
 - `index.html`: browser interface.
-- `../tests/test_storm.js`: automated regression tests using Node.js.
+- `../test/test_storm.js`: automated regression tests using Node.js.
 
 The concept image is an artistic reference; all in-game graphics are drawn programmatically. No external artwork, fonts, sound samples or libraries are needed. The browser uses `requestAnimationFrame` for drawing and advances the engine in fixed time steps. Sound uses Web Audio and begins after user interaction.
 
@@ -50,13 +50,13 @@ The concept image is an artistic reference; all in-game graphics are drawn progr
 From the repository root:
 
 ```sh
-node --test tests/test_storm.js
+node --test test/test_storm.js
 ```
 
 To run both game-engine suites and shared touch-input tests:
 
 ```sh
-node --test tests/test_asteroid.js tests/test_storm.js tests/test_touch_controls.js
+node --test test/test_asteroid.js test/test_storm.js test/test_touch_controls.js
 ```
 
 All 19 enhanced game-engine tests passed in development and on the author’s Windows PC on 9 December 2026. The author play-tested and accepted the enhanced game on the same day. The automated tests cover game logic, not browser rendering or audio. Browser acceptance was assessed manually. All 19 game tests and six shared touch-input tests also pass after the mobile update. Chromium mobile emulation checked simultaneous movement/fire button activation and release and portrait/landscape layout. Physical phone/tablet acceptance testing is pending.

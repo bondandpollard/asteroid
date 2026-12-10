@@ -62,14 +62,14 @@ See the [Enhanced Edition README](storm/README.md) for the game rules, implement
   - `storm/css/`: stylesheet for the enhanced edition.
   - `storm/js/`: enhanced-edition engine and interface JavaScript.
 - `shared/js/`: JavaScript shared by both browser applications.
-- `tests/`: automated game-logic regression tests for both versions.
+- `test/`: automated game-logic regression tests for both versions.
 
 ## Testing and completion
 
 Run from the repository root with Node.js (18 or later):
 
 ```sh
-node --test tests/test_asteroid.js tests/test_storm.js tests/test_touch_controls.js
+node --test test/test_asteroid.js test/test_storm.js test/test_touch_controls.js
 ```
 
 No npm packages are required.
