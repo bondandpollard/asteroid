@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createGame, startGame, spawnAsteroid, stepGame, LAUNCH_ROUTE, TUNE_TICKS } = require("../web/asteroid.js");
+const { createGame, startGame, spawnAsteroid, stepGame, LAUNCH_ROUTE, TUNE_TICKS } = require("../web/js/asteroid.js");
 
 function playing(y = 17, asteroid = null) {
     return { ...createGame(), phase: "playing", x: 22, y, asteroid };

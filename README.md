@@ -55,17 +55,21 @@ See the [Enhanced Edition README](storm/README.md) for the game rules, implement
 ## Repository structure
 
 - `BASIC/`: original recovered BBC BASIC source.
-- `web/`: faithful restoration (HTML, CSS and JavaScript).
-- `storm/`: enhanced edition, including a separate game engine and browser interface.
-- `js/touch-controls.js`: shared multi-touch input for both browser games.
-- `test/`: automated game-logic regression tests for both versions.
+- `web/`: original Asteroid browser application.
+  - `web/css/`: stylesheet for the faithful restoration.
+  - `web/js/`: faithful-restoration JavaScript.
+- `storm/`: Asteroid Storm enhanced-edition browser application.
+  - `storm/css/`: stylesheet for the enhanced edition.
+  - `storm/js/`: enhanced-edition engine and interface JavaScript.
+- `shared/js/`: JavaScript shared by both browser applications.
+- `tests/`: automated game-logic regression tests for both versions.
 
 ## Testing and completion
 
 Run from the repository root with Node.js (18 or later):
 
 ```sh
-node --test test/test_asteroid.js test/test_storm.js test/test_touch_controls.js
+node --test tests/test_asteroid.js tests/test_storm.js tests/test_touch_controls.js
 ```
 
 No npm packages are required.

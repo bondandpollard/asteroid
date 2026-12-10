@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const E = require('../storm/storm-engine.js');
+const E = require('../storm/js/storm-engine.js');
 function playing(){const g=E.createGame(()=>.5);E.start(g);while(g.phase==='launch')E.tick(g);g.spawnTimer=1000;return g;}
 function rock(x,y,type=0){return {...E.TYPES[type],x,y,vx:0,vy:0,angle:0,spin:0,shape:Array(10).fill(1)};}
 function steps(g,n,input){for(let i=0;i<n;i++)E.tick(g,input);}
