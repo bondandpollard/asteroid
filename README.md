@@ -3,6 +3,20 @@
 Originally written in BBC BASIC by Ian Bond for the Acorn Electron in 1985.
 Recovered from cassette and restored and extended using AI-assisted software development in December 2026.
 
+## Software recovery
+
+The original BBC BASIC program was recovered from audio
+cassette by converting the recording to WAV, converting
+the WAV file to UEF and extracting the BASIC source code
+using an emulator.
+
+The original recordings, UEF files and recovered source
+code are preserved in the
+[BBC BASIC archive](https://github.com/bondandpollard/bbc-basic).
+
+The recovery process is documented in
+[Acorn Software Recovery and Preservation](https://github.com/bondandpollard/bbc-basic/blob/HEAD/RECOVERY.md).
+
 ## Play Online
 
 Both games run directly in your web browser via GitHub Pages. No installation or emulator is required.
