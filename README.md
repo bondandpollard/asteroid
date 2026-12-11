@@ -3,6 +3,15 @@
 Originally written in BBC BASIC by Ian Bond for the Acorn Electron in 1985.
 Recovered from cassette and restored and extended using AI-assisted software development in December 2026.
 
+## Licence
+
+Copyright (c) 1985 Ian Bond, 2026 Bond & Pollard Ltd
+
+The original BBC BASIC program and its modern implementations
+are released under the MIT Licence.
+
+See [LICENSE](LICENSE) for details.
+
 ## Software recovery
 
 The original BBC BASIC program was recovered from audio
