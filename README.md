@@ -5,7 +5,8 @@ Recovered from cassette and restored and extended using AI-assisted software dev
 
 ## Licence
 
-Copyright (c) 1985 Ian Bond, 2026 Bond & Pollard Ltd
+Copyright (c) 1985 Ian Bond — original BBC BASIC program.
+Copyright (c) 2026 Bond & Pollard Ltd — modern implementations.
 
 The original BBC BASIC program and its modern implementations
 are released under the MIT Licence.
